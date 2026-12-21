@@ -25,7 +25,7 @@ function polygonTouchesShared(polygon,shared){
 function geometryTouchesShared(geometry,shared){const polygons=geometry?.type==='Polygon'?[geometry.coordinates]:geometry?.type==='MultiPolygon'?geometry.coordinates:[];return polygons.some(p=>polygonTouchesShared(p,shared))}
 function groupSharedArea(group){
  const observations=group.flatMap(r=>[{center:r.map_point,radius_m:Number(r.radius_m)||0},...(r.radius_observations||[]).filter(o=>o.source==='earlier Airbnb scrape'&&Array.isArray(o.center)),...(platformLocations[r.id]||[]).filter(o=>/same listing/i.test(o.relation||''))]).filter(o=>Array.isArray(o.center)&&Number(o.radius_m)>0);
- if(observations.length<2)return null;
+ if(observations.length<1)return null;
  let area=circleRing({map_point:observations[0].center,radius_m:observations[0].radius_m});
  for(const obs of observations.slice(1)){area=clipConvex(area,circleRing({map_point:obs.center,radius_m:obs.radius_m}));if(area.length<3)return []}
  return area;
