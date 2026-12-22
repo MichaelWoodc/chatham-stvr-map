@@ -31,23 +31,24 @@ const listingRenderer=L.svg({pane:'listings'}),propertyRenderer=L.svg({pane:'pro
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:21,maxNativeZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const jurisdictionLayer=L.geoJSON(window.MUNICIPALITIES,{pane:'jurisdictions',interactive:false,style:f=>({color:'#111',weight:3.4,opacity:.98,fillColor:colors[f.properties.NAME]||'#ddd',fillOpacity:.18})}).addTo(map);
 if(window.SAVANNAH_OUTSIDE)L.geoJSON(window.SAVANNAH_OUTSIDE,{pane:'jurisdictions',interactive:false,style:{color:'#161616',weight:2.5,fillColor:'#f1ce3c',fillOpacity:.48}}).bindTooltip('Outside Savannah STVR permitted overlay').addTo(map);
-const WARD_ZOOM=14,WARD_LABEL_ZOOM=16,savannahOverlayLayer=L.layerGroup(),savannahWardLayer=L.layerGroup(),savannahWardLabels=L.layerGroup(),uncappedZoneLayer=L.layerGroup();
+const WARD_ZOOM=14,WARD_LABEL_ZOOM=16,savannahOverlayLayer=L.layerGroup(),savannahWardLayer=L.layerGroup(),savannahWardLabels=L.layerGroup(),uncappedZoneLayer=L.layerGroup(),possibleZoneLayer=L.layerGroup();
 function drawSavannahDistricts(data){
  if(!data)return;
  L.geoJSON(data.overlay,{pane:'savannahOverlay',interactive:false,style:{color:'#111',weight:3.5,opacity:.95,fillColor:'#9b7fd9',fillOpacity:.2}}).addTo(savannahOverlayLayer);
  L.geoJSON(data.districts,{pane:'savannahOverlay',interactive:false,style:f=>f.properties.name==='Streetcar'?{color:'#111',weight:4,opacity:1,fillColor:'#2b9890',fillOpacity:.28}:{color:'#111',weight:4,opacity:1,fill:false}}).addTo(savannahOverlayLayer);
  L.geoJSON(data.wards,{pane:'savannahOverlay',interactive:false,style:{color:'#2c2147',weight:1.4,opacity:.8,dashArray:'5 4',fill:false},onEachFeature:(f,l)=>{const c=l.getBounds().getCenter();L.marker(c,{pane:'wardLabels',interactive:false,icon:L.divIcon({className:'ward-label',html:esc(f.properties.name||''),iconSize:[90,14],iconAnchor:[45,7]})}).addTo(savannahWardLabels)}}).addTo(savannahWardLayer);
  const renderer=L.svg({pane:'uncappedHatch'}).addTo(map),svg=renderer._container,ns='http://www.w3.org/2000/svg',defs=document.createElementNS(ns,'defs'),pattern=document.createElementNS(ns,'pattern'),path=document.createElementNS(ns,'path');
- pattern.id='uncapped-crosshatch';pattern.setAttribute('patternUnits','userSpaceOnUse');pattern.setAttribute('width','10');pattern.setAttribute('height','10');path.setAttribute('d','M0 0 L10 10 M10 0 L0 10');path.setAttribute('stroke','#13803c');path.setAttribute('stroke-width','1.25');pattern.appendChild(path);defs.appendChild(pattern);svg.appendChild(defs);
+ pattern.id='uncapped-crosshatch';pattern.setAttribute('patternUnits','userSpaceOnUse');pattern.setAttribute('width','10');pattern.setAttribute('height','10');path.setAttribute('d','M0 0 L10 10 M10 0 L0 10');path.setAttribute('stroke','#13803c');path.setAttribute('stroke-width','1.25');pattern.appendChild(path);defs.appendChild(pattern);const loose=document.createElementNS(ns,'pattern'),lpath=document.createElementNS(ns,'path');loose.id='possible-uncapped-hatch';loose.setAttribute('patternUnits','userSpaceOnUse');loose.setAttribute('width','12');loose.setAttribute('height','12');lpath.setAttribute('d','M0 12 L12 0 M-3 3 L3 -3 M9 15 L15 9');lpath.setAttribute('stroke','#1f9d55');lpath.setAttribute('stroke-width','1.5');loose.appendChild(lpath);defs.appendChild(loose);svg.appendChild(defs);
+ if(data.possible_uncapped)L.geoJSON(data.possible_uncapped,{pane:'uncappedHatch',renderer,interactive:false,style:{color:'#13803c',weight:1.6,opacity:.85,dashArray:'6 4',fill:true,fillColor:'url(#possible-uncapped-hatch)',fillOpacity:.85}}).addTo(possibleZoneLayer);
  L.geoJSON(data.uncapped,{pane:'uncappedHatch',renderer,interactive:false,style:{color:'#0d6b30',weight:1.6,opacity:.9,fill:true,fillColor:'url(#uncapped-crosshatch)',fillOpacity:.75}}).addTo(uncappedZoneLayer);
 }
 function updateSavannahLayers(){
- const overlayOn=document.querySelector('#show-savannah-overlay')?.checked!==false,zonesOn=document.querySelector('#show-uncapped-zones')?.checked!==false,zoom=map.getZoom();
+ const overlayOn=document.querySelector('#show-savannah-overlay')?.checked!==false,zonesOn=document.querySelector('#show-uncapped-zones')?.checked!==false,possibleOn=document.querySelector('#show-possible-zones')?.checked!==false,zoom=map.getZoom();
  const show=(layer,on)=>{if(on&&!map.hasLayer(layer))layer.addTo(map);if(!on&&map.hasLayer(layer))map.removeLayer(layer)};
- show(savannahOverlayLayer,overlayOn);show(savannahWardLayer,overlayOn&&zoom>=WARD_ZOOM);show(savannahWardLabels,overlayOn&&zoom>=WARD_LABEL_ZOOM);show(uncappedZoneLayer,zonesOn);
+ show(savannahOverlayLayer,overlayOn);show(savannahWardLayer,overlayOn&&zoom>=WARD_ZOOM);show(savannahWardLabels,overlayOn&&zoom>=WARD_LABEL_ZOOM);show(uncappedZoneLayer,zonesOn);show(possibleZoneLayer,possibleOn);
 }
 drawSavannahDistricts(window.SAVANNAH_DISTRICTS);updateSavannahLayers();map.on('zoomend',updateSavannahLayers);
-for(const id of ['#show-savannah-overlay','#show-uncapped-zones'])document.querySelector(id)?.addEventListener('change',updateSavannahLayers);
+for(const id of ['#show-savannah-overlay','#show-uncapped-zones','#show-possible-zones'])document.querySelector(id)?.addEventListener('change',updateSavannahLayers);
 const listingLayer=L.layerGroup().addTo(map),privacyLayer=L.layerGroup().addTo(map),intersectionLayer=L.layerGroup().addTo(map),parcelLayer=L.layerGroup().addTo(map),connectorLayer=L.layerGroup().addTo(map);
 const parcelLabelLayer=L.layerGroup().addTo(map),platformLocationLayer=L.layerGroup().addTo(map);
 let labelFrame=null;
