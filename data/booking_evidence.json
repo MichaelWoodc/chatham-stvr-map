@@ -9,5 +9,77 @@
       "source": "User confirmed the one-night booking option",
       "url": "https://www.airbnb.com/book/stays/1721352070448007767?checkin=2027-11-11&checkout=2027-11-12&guestCurrency=USD&productId=1721352070448007767&isWorkTrip=false&numberOfAdults=1&numberOfChildren=0&numberOfInfants=0&numberOfPets=0"
     }
+  ],
+  "A1143684360418968329": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "1143684360418968329",
+      "nights": 3,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A1143684360418968329/violation_booking.pdf"
+    }
+  ],
+  "A1229247172220022969": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "1229247172220022969",
+      "nights": 3,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A1229247172220022969/violation_booking.pdf"
+    }
+  ],
+  "A1394622070366939267": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "1394622070366939267",
+      "nights": 2,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A1394622070366939267/violation_booking.pdf"
+    }
+  ],
+  "A1437876386707313111": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "1437876386707313111",
+      "nights": 2,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A1437876386707313111/violation_booking.pdf"
+    }
+  ],
+  "A1597865604741084399": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "1597865604741084399",
+      "nights": 5,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A1597865604741084399/violation_booking.pdf"
+    }
+  ],
+  "A1720354201896911694": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "1720354201896911694",
+      "nights": 5,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A1720354201896911694/violation_booking.pdf"
+    }
+  ],
+  "A729595855201471362": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "729595855201471362",
+      "nights": 1,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A729595855201471362/violation_booking.pdf"
+    }
+  ],
+  "A869009632387349139": [
+    {
+      "platform": "Airbnb",
+      "listing_id": "869009632387349139",
+      "nights": 2,
+      "source": "Saved short-stay Airbnb booking quote; availability may have changed",
+      "pdf": "evidence/pdfs/A869009632387349139/violation_booking.pdf"
+    }
   ]
 }
